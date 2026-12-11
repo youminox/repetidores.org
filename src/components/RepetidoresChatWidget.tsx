@@ -58,7 +58,7 @@ const INITIAL_QUICK_OPTIONS = [
 ];
 
 const DEFAULT_WELCOME =
-  "¡Hola! 👋 Soy tu Asesor Técnico IA de Repetidores.org. Pregúntame qué repetidor WiFi 6, sistema Mesh o PLC comprar en Amazon según tu casa, dónde colocarlo, cómo solucionar el error 'conectado pero sin internet' o cualquier duda sobre nuestras 809 guías.";
+  "¡Hola! 👋 Soy tu Asesor Técnico IA de Repetidores.org. Pregúntame qué repetidor WiFi 6, sistema Mesh o PLC comprar en Amazon según tu casa, dónde colocarlo, cómo solucionar el error 'conectado pero sin internet' o cualquier duda sobre nuestras guías técnicas verificadas.";
 
 export default function RepetidoresChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
@@ -519,6 +519,20 @@ export default function RepetidoresChatWidget() {
                       {/* Recommended Amazon Affiliate Product Cards */}
                       {msg.recommendedProducts &&
                         msg.recommendedProducts.length > 0 && (
+                          <div className="space-y-2">
+                            {msg.recommendedProducts.map((prod) => {
+                              const amzUrl =
+                                region === "ES" ? prod.urlES : prod.urlUS;
+                              const storeName =
+                                region === "ES" ? "Amazon.es" : "Amazon.com";
+                              return (
+                                <div
+                                  key={prod.id}
+                                  className="rounded-2xl border border-amber-300/80 bg-gradient-to-br from-amber-50/70 to-white p-3.5 shadow-xs"
+                                >
+                                  <span className="inline-block rounded-full bg-amber-400/20 px-2.5 py-0.5 text-[10px] font-extrabold text-amber-950">
+                                    {prod.badge}
+                                  </span>
                                   <h4 className="mt-1.5 font-extrabold text-xs sm:text-[13px] text-slate-900 leading-snug">
                                     {prod.title}
                                   </h4>

@@ -16,7 +16,8 @@ const MORE_CATEGORIES = [
   { label: "Conceptos y Optimización WiFi", href: "/curiosidades/" },
   { label: "Usos por Espacio (Hogar/Oficina)", href: "/usos/" },
   { label: "Trucos de Instalación", href: "/trucos/" },
-  { label: "Historia de Internet y Redes", href: "/historia/" },
+  { label: "📐 Calculadora Cobertura m²", href: "/calculadora-cobertura-wifi/" },
+  { label: "🛠️ Diagnóstico de Fallos WiFi", href: "/diagnostico-red-wifi/" },
 ];
 
 export default function Header() {
@@ -118,7 +119,7 @@ export default function Header() {
         {/* Desktop CTA */}
         <div className="hidden sm:flex items-center gap-2.5">
           <Link
-            href="/#planificador"
+            href="/calculadora-cobertura-wifi/"
             className="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-extrabold text-slate-800 transition hover:border-primary hover:text-primary"
           >
             📐 Simulador m²

@@ -111,8 +111,8 @@ const ADVISOR_PROFILES = [
         href: "/resenas/tp-link-ac1200-el-repetidor-de-wifi-ideal-para-mejorar-tu-conexion-en-el-hogar/",
       },
       {
-        title: "Dónde Colocar tu Repetidor WiFi para una Señal Óptima",
-        href: "/trucos/donde-colocar-tu-repetidor-wifi-para-mejor-senal/",
+        title: "Los Mejores Lugares para Poner un Repetidor WiFi en Casa",
+        href: "/trucos/mejores-lugares-para-poner-un-repetidor-wifi-en-casa/",
       },
     ],
   },
@@ -134,8 +134,8 @@ const DIAGNOSTIC_ISSUES = [
       href: "/problemas-y-soluciones/repetidor-conectado-pero-sin-acceso-a-internet/",
     },
     extraGuide: {
-      title: "¿Por Qué Tengo Buena Señal Pero No Hay Internet con el Repetidor?",
-      href: "/problemas-y-soluciones/tengo-buena-senal-pero-no-hay-internet-con-el-repetidor/",
+      title: "Cómo Entrar a tplinkrepeater.net y 192.168.0.254",
+      href: "/configuracion/entrar-tplinkrepeater-net-192-168-0-254-configurar/",
     },
   },
   {

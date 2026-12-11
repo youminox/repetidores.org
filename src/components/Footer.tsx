@@ -94,6 +94,30 @@ export default function Footer() {
               </li>
               <li>
                 <Link
+                  href="/resenas/tp-link-re505x-vs-re550-vs-re700x-comparativa-wifi-6/"
+                  className="hover:text-sky-400 transition-colors"
+                >
+                  TP-Link RE505X vs RE550 vs RE700X
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/calculadora-cobertura-wifi/"
+                  className="hover:text-sky-400 transition-colors"
+                >
+                  📐 Calculadora de Cobertura m²
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/diagnostico-red-wifi/"
+                  className="hover:text-sky-400 transition-colors"
+                >
+                  🛠️ Diagnóstico Online de Fallos WiFi
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/problemas-y-soluciones/repetidor-conectado-pero-sin-acceso-a-internet/"
                   className="hover:text-sky-400 transition-colors"
                 >

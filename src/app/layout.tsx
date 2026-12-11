@@ -25,7 +25,7 @@ const outfit = Outfit({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — Mejores Repetidores WiFi, Guías de Compra, Configuración y Solución de Fallos`,
+    default: "Repetidores WiFi, Redes Mesh y PLC: Comparativas y Guías",
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,

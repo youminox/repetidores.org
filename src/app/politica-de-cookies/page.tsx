@@ -8,6 +8,10 @@ export const metadata: Metadata = {
   title: "Política de Cookies",
   description: `Política de Cookies de ${SITE_NAME} (repetidores.org).`,
   alternates: { canonical: `${SITE_URL}/politica-de-cookies/` },
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 export default function PoliticaCookiesPage() {

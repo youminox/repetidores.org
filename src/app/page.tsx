@@ -36,7 +36,7 @@ import {
 
 export const metadata: Metadata = {
   title: {
-    absolute: `${SITE_NAME} — Mejores Repetidores WiFi, Guías de Compra, Configuración y Solución de Fallos`,
+    absolute: "Repetidores WiFi, Redes Mesh y PLC: Comparativas y Guías",
   },
   description: SITE_DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/` },
@@ -75,7 +75,7 @@ const HOME_FAQS = [
   },
   {
     q: "¿Cómo funciona el Asesor Técnico IA WiFi de Repetidores.org?",
-    a: "Haz clic en el botón flotante 'Asesor IA WiFi' en cualquier momento y pregúntale qué repetidor o sistema Mesh comprar en Amazon según los metros cuadrados de tu casa, cómo solucionar el fallo 'conectado pero sin acceso a internet', cómo configurar tu extensor con o sin botón WPS o cómo orientar las antenas. Te responderá al instante con pasos exactos, enlaces a nuestras 809 guías y recomendaciones de compra.",
+    a: "Haz clic en el botón flotante 'Asesor IA WiFi' en cualquier momento y pregúntale qué repetidor o sistema Mesh comprar en Amazon según los metros cuadrados de tu casa, cómo solucionar el fallo 'conectado pero sin acceso a internet', cómo configurar tu extensor con o sin botón WPS o cómo orientar las antenas. Te responderá al instante con pasos exactos, enlaces a nuestras guías técnicas verificadas y recomendaciones de compra.",
   },
   {
     q: "¿Por qué mi repetidor WiFi dice 'Conectado pero sin acceso a internet' y cómo se arregla?",
@@ -98,13 +98,20 @@ const CATEGORY_ICONS: Record<string, string> = {
   configuracion: "⚙️",
   curiosidades: "📡",
   usos: "🏠",
-  historia: "🌐",
   resenas: "🔬",
   trucos: "⚡",
 };
 
 export default function HomePage() {
   const allPosts = getAllPosts();
+  const guiasCount = getPostsByCategory("guias").length;
+  const seguridadCount = getPostsByCategory("seguridad").length;
+  const problemasCount = getPostsByCategory("problemas-y-soluciones").length;
+  const configCount = getPostsByCategory("configuracion").length;
+  const resenasCount = getPostsByCategory("resenas").length;
+  const usosCount = getPostsByCategory("usos").length;
+  const curiosidadesCount = getPostsByCategory("curiosidades").length;
+  const trucosCount = getPostsByCategory("trucos").length;
   const buyingGuides = getFeaturedBuyingGuides(6);
   const troubleshootingGuides = getTroubleshootingGuides(6);
   const topSeoPosts = getTopSeoPosts(9);
@@ -205,18 +212,18 @@ export default function HomePage() {
       u: "guías",
       l: "Enciclopedia Total WiFi",
       pct: 100,
-      note: "Comparativas, configuración, fallos y seguridad",
+      note: "Comparativas, reseñas, configuración, fallos y seguridad",
     },
     {
-      v: 498,
+      v: guiasCount + resenasCount,
       dec: 0,
-      u: "comparativas",
-      l: "Guías de Compra WiFi",
+      u: "análisis",
+      l: "Guías de Compra y Reseñas",
       pct: 96,
-      note: "Repetidores Doble Banda, WiFi 6, Mesh y PLC",
+      note: "TP-Link WiFi 6, Deco Mesh, FRITZ!, Xiaomi y PLC",
     },
     {
-      v: 91,
+      v: seguridadCount,
       dec: 0,
       u: "manuales",
       l: "Seguridad y Red Doméstica",
@@ -224,7 +231,7 @@ export default function HomePage() {
       note: "Cifrado WPA3, filtrado MAC y anti-intrusos",
     },
     {
-      v: 76,
+      v: problemasCount,
       dec: 0,
       u: "soluciones",
       l: "Diagnóstico de Fallos",
@@ -232,20 +239,20 @@ export default function HomePage() {
       note: "Conectado sin internet, baja velocidad y WPS",
     },
     {
-      v: 59,
+      v: configCount,
       dec: 0,
       u: "tutoriales",
       l: "Configuración Paso a Paso",
       pct: 84,
-      note: "Modo Punto de Acceso (AP), 5 GHz y paneles IP",
+      note: "Modo AP, 5 GHz, tplinkrepeater.net y operadoras",
     },
     {
-      v: 85,
+      v: usosCount + curiosidadesCount + trucosCount,
       dec: 0,
       u: "artículos",
-      l: "Trucos, Usos y Reseñas",
+      l: "Optimización, Usos y Trucos",
       pct: 85,
-      note: "Orientación de antenas, casas de 2 pisos y gaming",
+      note: "Orientación de antenas, alcance real y consumo",
     },
   ];
 
@@ -459,27 +466,27 @@ export default function HomePage() {
                 <ul className="mt-2 space-y-1.5 text-[0.95rem] text-slate-900">
                   <li className="relative pl-4">
                     <span className="absolute left-0 top-0 font-bold text-[#0284c7]">•</span>
-                    498 comparativas y guías de compra de repetidores doble banda, WiFi 6, sistemas
-                    Mesh, PLC Powerline y extensores de exterior IP65.
+                    {guiasCount + resenasCount} comparativas y análisis reales de modelos TP-Link WiFi 6,
+                    sistemas Deco Mesh, FRITZ!Repeater, Xiaomi, Mercusys y kits PLC Powerline.
                   </li>
                   <li className="relative pl-4">
                     <span className="absolute left-0 top-0 font-bold text-[#0284c7]">•</span>
-                    226 manuales prácticos de configuración (con y sin WPS, Modo Punto de Acceso,
-                    5 GHz), solución de fallos y seguridad WPA3 contra intrusos.
+                    {configCount + problemasCount + seguridadCount} manuales prácticos de configuración (tplinkrepeater.net,
+                    Movistar Smart WiFi 6, Modo AP, 5 GHz), solución de fallos y seguridad WPA3.
                   </li>
                   <li className="relative pl-4">
                     <span className="absolute left-0 top-0 font-bold text-[#0284c7]">•</span>
-                    Asesor Técnico IA WiFi en tiempo real entrenado con nuestras 809 guías para
-                    diagnosticar tu red y recomendarte el equipo exacto en Amazon.
+                    Calculadoras interactivas por m² y Asesor Técnico IA WiFi entrenado con nuestras{" "}
+                    {allPosts.length} guías verificadas para recomendarte el equipo exacto en Amazon.
                   </li>
                 </ul>
               </div>
               <div className="mt-7 flex flex-wrap gap-3" data-reveal>
                 <Link href="/guias/" className="btn btn-ghost" data-magnetic>
-                  Explorar 498 Guías de Compra WiFi
+                  Explorar {guiasCount} Guías de Compra WiFi
                 </Link>
-                <Link href="/problemas-y-soluciones/" className="btn btn-ghost" data-magnetic>
-                  Ver 76 Soluciones a Fallos de Red
+                <Link href="/calculadora-cobertura-wifi/" className="btn btn-ghost" data-magnetic>
+                  Calculadora de Cobertura m² →
                 </Link>
               </div>
             </div>
@@ -1012,7 +1019,7 @@ export default function HomePage() {
                   href="/guias/"
                   className="text-sm font-bold text-[#0284c7] hover:underline"
                 >
-                  Ver las 498 guías de compra →
+                  Ver todas las guías de compra ({guiasCount}) →
                 </Link>
               </div>
               <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">

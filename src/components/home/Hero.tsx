@@ -111,8 +111,8 @@ function Particles() {
 }
 
 export default function Hero({
-  totalPosts = 809,
-  totalCategories = 9,
+  totalPosts = 110,
+  totalCategories = 8,
 }: {
   totalPosts?: number;
   totalCategories?: number;
@@ -298,7 +298,7 @@ export default function Hero({
             {/* Sello circular giratorio SVG */}
             <div
               className="price-badge right-0 top-0 sm:right-2 sm:top-1"
-              aria-label="809 guías técnicas de repetidores WiFi, redes Mesh y solución de fallos"
+              aria-label={`${totalPosts} guías técnicas verificadas de repetidores WiFi, redes Mesh y solución de fallos`}
             >
               <svg viewBox="0 0 124 124" aria-hidden>
                 <defs>

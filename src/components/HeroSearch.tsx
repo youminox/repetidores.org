@@ -102,7 +102,7 @@ export default function HeroSearch() {
             setQuery(e.target.value);
             setIsOpen(true);
           }}
-          placeholder="Busca entre 809 guías: 'sin internet', 'doble banda', 'paredes gruesas', 'antenas', 'WPS'..."
+          placeholder="Busca guías: 'sin internet', 'TP-Link RE505X', 'Movistar', 'Xiaomi', 'Mesh', '192.168.0.254'..."
           className="w-full bg-transparent py-2.5 px-2 text-sm sm:text-base font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none"
           aria-label="Buscar guías de repetidores WiFi"
         />
@@ -149,7 +149,7 @@ export default function HeroSearch() {
                 ? `Mostrando ${results.length} resultados para "${query}"`
                 : isLoaded
                 ? `No se encontraron guías para "${query}"`
-                : "Cargando índice de 809 guías..."}
+                : "Cargando índice de guías técnicas..."}
             </span>
             <button
               type="button"

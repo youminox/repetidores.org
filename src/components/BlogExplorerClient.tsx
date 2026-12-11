@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import type { Post, Category } from "@/lib/data";
+import { getImageUrl, type Post, type Category } from "@/lib/data";
 
 interface BlogExplorerProps {
   initialPosts: Post[];
@@ -43,7 +43,7 @@ export default function BlogExplorerClient({
               : "bg-slate-100 text-slate-700 hover:bg-slate-200"
           }`}
         >
-          Todas las Categorías (809)
+          Todas las Categorías ({categories.reduce((acc, c) => acc + c.count, 0)})
         </button>
         {categories.map((cat) => (
           <button
@@ -74,7 +74,7 @@ export default function BlogExplorerClient({
           >
             <div className="aspect-[16/9] overflow-hidden bg-slate-100 relative">
               <img
-                src={post.featuredImageUrl}
+                src={getImageUrl(post.featuredImageUrl)}
                 alt={post.title}
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 loading="lazy"

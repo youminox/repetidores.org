@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import Header from "@/components/Header";
@@ -7,9 +8,11 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import AdBanner from "@/components/AdBanner";
 import AmazonAffiliateBox from "@/components/AmazonAffiliateBox";
 import { getContextualAmazonProducts } from "@/lib/amazon";
+import { CONSOLIDATED_SLUG_REDIRECTS } from "@/lib/consolidated-redirects";
 import {
   getAllPosts,
   getPostBySlug,
+  getPostsByCategory,
   getCategoryBySlug,
   getRelatedPosts,
   getContextualRelatedPosts,
@@ -44,18 +47,20 @@ export async function generateMetadata({
     return { title: `Artículo no encontrado | ${SITE_NAME}` };
   }
 
+  const rawTitle = post.seoTitle || post.title;
+  const titleMeta = rawTitle.length > 44 ? { absolute: rawTitle } : rawTitle;
   const description = post.excerpt || generateExcerpt(post.content, 158);
   const absoluteImageUrl = `${SITE_URL}${getImageUrl(post.featuredImageUrl)}`;
   const canonicalUrl = `${SITE_URL}/${post.category}/${post.slug}/`;
 
   return {
-    title: post.title,
+    title: titleMeta,
     description,
     alternates: {
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: `${post.title} | ${SITE_NAME}`,
+      title: rawTitle,
       description,
       url: canonicalUrl,
       type: "article",
@@ -73,7 +78,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
+      title: rawTitle,
       description,
       images: [absoluteImageUrl],
     },
@@ -153,6 +158,10 @@ export default async function ArticlePage({ params }: { params: Params }) {
   const post = getPostBySlug(slug);
 
   if (!post) {
+    const consolidatedTarget = CONSOLIDATED_SLUG_REDIRECTS[slug];
+    if (consolidatedTarget) {
+      permanentRedirect(consolidatedTarget);
+    }
     const validCat = getCategoryBySlug(categorySlug);
     if (validCat) {
       permanentRedirect(`/${categorySlug}/`);
@@ -198,16 +207,18 @@ export default async function ArticlePage({ params }: { params: Params }) {
 
   const absoluteImageUrl = `${SITE_URL}${getImageUrl(post.featuredImageUrl)}`;
   const canonicalUrl = `${SITE_URL}/${post.category}/${post.slug}/`;
-  const freshIsoDate = new Date().toISOString().split("T")[0];
+  const publishedDate = (post.date || "2026-11-04").split(" ")[0];
+  const modifiedDate = (post.modified || post.date || publishedDate).split(" ")[0];
+  const guiasCount = getPostsByCategory("guias").length;
 
   const blogPostingSchema = {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
+    "@type": ["BlogPosting", "TechArticle"],
+    headline: post.seoTitle || post.title,
     description: post.excerpt || generateExcerpt(post.content, 160),
     image: absoluteImageUrl,
-    datePublished: post.date.split(" ")[0] || freshIsoDate,
-    dateModified: freshIsoDate,
+    datePublished: publishedDate,
+    dateModified: modifiedDate,
     inLanguage: "es",
     author: {
       "@type": "Person",
@@ -311,19 +322,20 @@ export default async function ArticlePage({ params }: { params: Params }) {
                 {post.title}
               </h1>
 
-              {/* Featured Image — Dinamica.pe rounded-2xl shadow-md */}
+              {/* Featured Image — Optimized with next/image (AVIF/WebP + LCP priority + zero CLS) */}
               {post.featuredImageUrl && (
                 <div className="mt-8 overflow-hidden rounded-2xl border border-slate-100 shadow-md">
-                  <img
+                  <Image
                     src={getImageUrl(post.featuredImageUrl)}
                     alt={post.title}
+                    width={1200}
+                    height={675}
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 768px"
                     className="w-full max-h-[430px] object-cover"
                   />
                 </div>
               )}
-
-              {/* Above-the-fold AdSense Banner */}
-              <AdBanner className="my-8" />
 
               {/* Automatic Table of Contents (TOC) & AI Overview Summary */}
               {toc.length >= 2 && (
@@ -418,7 +430,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
                       href="/guias/"
                       className="text-xs font-bold text-primary hover:underline"
                     >
-                      Ver las 498 guías →
+                      Ver las {guiasCount} guías →
                     </Link>
                   </div>
                   <div className="grid gap-4 sm:grid-cols-2">
@@ -428,11 +440,12 @@ export default async function ArticlePage({ params }: { params: Params }) {
                         href={getPostUrl(guide)}
                         className="group flex gap-3.5 rounded-xl border border-slate-200 bg-white p-3.5 transition hover:border-primary hover:shadow-md"
                       >
-                        <img
+                        <Image
                           src={getImageUrl(guide.featuredImageUrl)}
                           alt={guide.title}
+                          width={160}
+                          height={128}
                           className="h-16 w-20 shrink-0 rounded-lg object-cover bg-slate-100"
-                          loading="lazy"
                         />
                         <div className="min-w-0">
                           <h3 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-primary transition-colors line-clamp-2">
@@ -469,9 +482,9 @@ export default async function ArticlePage({ params }: { params: Params }) {
                   un corte de señal WiFi?
                 </h3>
                 <p className="mt-2 text-slate-300 max-w-xl mx-auto text-sm sm:text-base">
-                  Utiliza nuestro diagnosticador interactivo de cobertura o
-                  explora nuestras 498 comparativas de extensores de doble banda
-                  y sistemas Mesh.
+                  Utiliza nuestra calculadora interactiva de cobertura por m² o
+                  explora nuestras {guiasCount} comparativas verificadas de
+                  extensores WiFi 6, sistemas Mesh y PLC.
                 </p>
                 <div className="mt-6 flex flex-col sm:flex-row justify-center gap-4">
                   <Link
@@ -533,11 +546,12 @@ export default async function ArticlePage({ params }: { params: Params }) {
                         className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:shadow-lg hover:border-primary/40"
                       >
                         <div className="aspect-[16/9] overflow-hidden bg-slate-100">
-                          <img
+                          <Image
                             src={getImageUrl(rp.featuredImageUrl)}
                             alt={rp.title}
+                            width={640}
+                            height={360}
                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            loading="lazy"
                           />
                         </div>
                         <div className="p-5 flex-1 flex flex-col justify-between">
@@ -584,11 +598,12 @@ export default async function ArticlePage({ params }: { params: Params }) {
                           href={getPostUrl(p)}
                           className="group flex gap-3 rounded-xl p-2 transition hover:bg-white"
                         >
-                          <img
+                          <Image
                             src={getImageUrl(p.featuredImageUrl)}
                             alt={p.title}
+                            width={160}
+                            height={128}
                             className="h-16 w-20 flex-shrink-0 rounded-lg object-cover bg-slate-200"
-                            loading="lazy"
                           />
                           <div className="min-w-0 flex-1">
                             <h4 className="text-xs font-bold text-slate-900 group-hover:text-primary transition line-clamp-2 leading-snug">

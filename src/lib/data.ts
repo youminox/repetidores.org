@@ -22,6 +22,7 @@ export interface InlineRelatedLink {
 export interface Post {
   id: number;
   title: string;
+  seoTitle?: string;
   slug: string;
   category: string;
   categoryName: string;
@@ -92,18 +93,24 @@ export function getTopSeoPosts(limit = 12): Post[] {
 }
 
 const PRIORITY_BUYING_AND_REVIEW_SLUGS = [
-  "mejores-repetidores-wi-fi-para-casas-grandes-con-varias-plantas",
+  "tp-link-re505x-vs-re550-vs-re700x-comparativa-wifi-6",
   "comparativa-entre-repetidores-de-senal-y-sistemas-mesh",
-  "que-repetidor-wi-fi-comprar-si-tu-internet-es-lento-en-el-segundo-piso",
-  "diferencias-clave-entre-router-repetidor-y-amplificador-wi-fi",
+  "tp-link-deco-x50-vs-deco-m4-vs-e4-mejor-wifi-mesh",
+  "plc-powerline-vs-repetidor-wifi-vs-mesh-cual-elegir",
+  "mejores-repetidores-wi-fi-para-casas-grandes-con-varias-plantas",
+  "tp-link-re200-vs-re305-vs-re330-diferencias-opiniones",
+  "mejor-repetidor-wifi-compatible-digi-orange-vodafone",
+  "fritz-repeater-1200-ax-vs-2400-analisis-mesh",
+  "xiaomi-mi-wifi-range-extender-ac1200-vs-pro-opinion",
+  "mercusys-me30-ac1200-opinion-configuracion",
+  "mejores-repetidores-wifi-exterior-jardin-ip65-poe",
   "comparativa-de-repetidores-con-puerto-ethernet-para-conectar-por-cable",
   "repetidores-con-doble-banda-ventajas-y-modelos-sugeridos",
+  "diferencias-clave-entre-router-repetidor-y-amplificador-wi-fi",
+  "que-repetidor-wi-fi-comprar-si-tu-internet-es-lento-en-el-segundo-piso",
+  "repetidores-recomendados-para-oficinas-con-paredes-gruesas",
   "tp-link-ac1200-el-repetidor-de-wifi-ideal-para-mejorar-tu-conexion-en-el-hogar",
   "mejora-tu-conexion-con-el-tp-link-extensor-wifi-ac1900-el-mejor-repetidor-de-wifi-para-tu-hogar",
-  "mejora-tu-conexion-con-el-repetidor-de-wifi-netgear-n300-la-solucion-ideal-para-tu-hogar",
-  "amplifica-tu-conexion-repetidor-de-wifi-macard-el-mejor-extensor-de-senal-para-el-hogar",
-  "repetidores-recomendados-para-oficinas-con-paredes-gruesas",
-  "mejores-marcas-de-repetidores-wi-fi-segun-usuarios-domesticos",
 ];
 
 export function getFeaturedBuyingGuides(limit = 6): Post[] {
@@ -131,13 +138,14 @@ export function getFeaturedBuyingGuides(limit = 6): Post[] {
 
 const PRIORITY_TROUBLESHOOTING_SLUGS = [
   "repetidor-conectado-pero-sin-acceso-a-internet",
-  "mi-repetidor-no-conecta-a-internet-que-hacer",
-  "tengo-buena-senal-pero-no-hay-internet-con-el-repetidor",
-  "mi-repetidor-no-aparece-en-la-lista-de-redes",
   "la-velocidad-baja-mucho-cuando-uso-el-repetidor",
+  "entrar-tplinkrepeater-net-192-168-0-254-configurar",
   "no-puedo-acceder-al-panel-del-repetidor-como-arreglarlo",
+  "configurar-repetidor-xiaomi-mi-home-luz-naranja-azul",
+  "configurar-amplificador-smart-wifi-6-movistar-luces",
+  "mi-repetidor-no-aparece-en-la-lista-de-redes",
+  "mejores-lugares-para-poner-un-repetidor-wifi-en-casa",
   "como-colocar-las-antenas-de-un-repetidor-wifi",
-  "donde-colocar-tu-repetidor-wifi-para-mejor-senal",
   "como-configurar-un-repetidor-con-tu-router-principal",
 ];
 
@@ -201,17 +209,31 @@ export function getContextualRelatedPosts(currentPost: Post, limit = 3): Post[] 
     }
   }
 
-  // 2. Fallback to same category posts with deterministic offset so every post gets rich internal links
+  // 2. Prioritize isTopSeo pillar posts in the same category first, then cross-category pillars
   const sameCat = posts.filter(
     (p) => p.id !== currentPost.id && p.category === currentPost.category
   );
-  if (sameCat.length > 0) {
-    const offset = (currentPost.id * 7) % sameCat.length;
-    for (let i = 0; i < sameCat.length && result.length < limit; i++) {
-      const candidate = sameCat[(offset + i) % sameCat.length];
+  const sameCatOrdered = [
+    ...sameCat.filter((p) => p.isTopSeo),
+    ...sameCat.filter((p) => !p.isTopSeo),
+  ];
+  if (sameCatOrdered.length > 0) {
+    for (const candidate of sameCatOrdered) {
       if (!result.some((r) => r.id === candidate.id)) {
         result.push(candidate);
       }
+      if (result.length >= limit) break;
+    }
+  }
+  if (result.length < limit) {
+    const globalPillars = posts.filter(
+      (p) => p.id !== currentPost.id && p.isTopSeo
+    );
+    for (const candidate of globalPillars) {
+      if (!result.some((r) => r.id === candidate.id)) {
+        result.push(candidate);
+      }
+      if (result.length >= limit) break;
     }
   }
 

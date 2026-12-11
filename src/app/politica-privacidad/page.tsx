@@ -8,6 +8,10 @@ export const metadata: Metadata = {
   title: "Política de Privacidad",
   description: `Política de Privacidad y tratamiento de datos personales de ${SITE_NAME} (repetidores.org).`,
   alternates: { canonical: `${SITE_URL}/politica-privacidad/` },
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 export default function PoliticaPrivacidadPage() {

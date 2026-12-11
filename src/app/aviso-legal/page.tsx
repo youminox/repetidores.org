@@ -8,6 +8,10 @@ export const metadata: Metadata = {
   title: "Aviso Legal",
   description: `Aviso Legal y condiciones de uso de ${SITE_NAME} (repetidores.org).`,
   alternates: { canonical: `${SITE_URL}/aviso-legal/` },
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 export default function AvisoLegalPage() {
