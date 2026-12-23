@@ -93,8 +93,11 @@ export default function RootLayout({
         url: `${SITE_URL}/`,
         founder: {
           "@type": "Person",
-          name: "Charlie Lingán",
-          url: `${SITE_URL}/hola-hablamos/`,
+          name: "Carlos Eden Lingan Borja",
+          alternateName: "Charlie Lingan",
+          email: "info@charlielingan.com",
+          url: `${SITE_URL}/carlos-eden-lingan-borja/`,
+          sameAs: ["https://charlielingan.com"],
         },
       },
     ],

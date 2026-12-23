@@ -24,14 +24,16 @@ export default function Footer() {
               comparativas de compra, configuración paso a paso, seguridad
               doméstica y solución definitiva a caídas de señal.
             </p>
-            <div className="pt-1">
+            <p className="pt-1 text-xs leading-relaxed text-slate-300">
+              Esta web es Propiedad de{" "}
               <Link
-                href="/hola-hablamos/"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-400 hover:text-sky-300"
+                href="/carlos-eden-lingan-borja/"
+                className="font-bold text-white underline decoration-sky-400/80 underline-offset-2 hover:text-sky-300 transition-colors"
               >
-                Dirección editorial: Charlie Lingán →
+                CARLOS EDEN LINGAN BORJA
               </Link>
-            </div>
+              .
+            </p>
           </div>
 
           {/* Column 2: All Categories Part 1 */}
@@ -190,8 +192,8 @@ export default function Footer() {
                 Mapa del Sitio (XML)
               </Link>
               <span>·</span>
-              <Link href="/hola-hablamos/" className="hover:text-slate-300">
-                Charlie Lingán
+              <Link href="/aviso-legal/" className="hover:text-slate-300">
+                Aviso Legal
               </Link>
             </div>
           </div>

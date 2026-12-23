@@ -47,6 +47,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.6,
     },
+    {
+      url: `${SITE_URL}/carlos-eden-lingan-borja/`,
+      lastModified: RELEASE_DATE,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
   ];
 
   const categoryRoutes: MetadataRoute.Sitemap = categories.map((cat) => {
