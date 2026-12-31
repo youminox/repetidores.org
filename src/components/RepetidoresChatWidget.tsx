@@ -35,6 +35,15 @@ export interface ChatAmazonProductCard {
   subtitle: string;
   urlES: string;
   urlUS: string;
+  image?: string | null;
+  priceDisplay?: string | null;
+  listPriceDisplay?: string | null;
+  savingsPercentage?: number | null;
+  inStock?: boolean | null;
+  isOutOfStock?: boolean | null;
+  ctaLabel?: string | null;
+  live?: boolean;
+  fetchedAt?: string | null;
 }
 
 interface ChatMessage {
@@ -386,8 +395,6 @@ export default function RepetidoresChatWidget() {
       ? messages[messages.length - 1]
       : null;
 
-  const storeName = region === "ES" ? "Amazon.es" : "Amazon.com";
-
   return (
     <div className="fixed bottom-[86px] right-4 md:bottom-6 md:right-6 z-50 flex flex-col items-end">
       {/* Chat Window */}
@@ -523,20 +530,85 @@ export default function RepetidoresChatWidget() {
                             {msg.recommendedProducts.map((prod) => {
                               const amzUrl =
                                 region === "ES" ? prod.urlES : prod.urlUS;
-                              const storeName =
+                              const activeStoreName =
                                 region === "ES" ? "Amazon.es" : "Amazon.com";
+                              const showLiveEs =
+                                region === "ES" &&
+                                Boolean(prod.priceDisplay);
+                              const showDiscount =
+                                showLiveEs &&
+                                typeof prod.savingsPercentage === "number" &&
+                                prod.savingsPercentage > 0;
+                              const showListPrice =
+                                showLiveEs &&
+                                Boolean(prod.listPriceDisplay) &&
+                                prod.listPriceDisplay !== prod.priceDisplay;
+                              const ctaText =
+                                region === "ES" && prod.ctaLabel
+                                  ? prod.ctaLabel
+                                  : `Ver oferta en ${activeStoreName}`;
+
                               return (
                                 <div
                                   key={prod.id}
                                   className="rounded-2xl border border-amber-300/80 bg-gradient-to-br from-amber-50/70 to-white p-3.5 shadow-xs"
                                 >
-                                  <span className="inline-block rounded-full bg-amber-400/20 px-2.5 py-0.5 text-[10px] font-extrabold text-amber-950">
-                                    {prod.badge}
-                                  </span>
-                                  <h4 className="mt-1.5 font-extrabold text-xs sm:text-[13px] text-slate-900 leading-snug">
-                                    {prod.title}
-                                  </h4>
-                                  <p className="mt-1 text-[11.5px] text-slate-600 leading-snug line-clamp-2">
+                                  <div className="flex items-start gap-3">
+                                    {region === "ES" && prod.image && (
+                                      <div className="h-16 w-16 shrink-0 rounded-xl bg-white border border-slate-200 p-1.5 flex items-center justify-center shadow-2xs">
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                        <img
+                                          src={prod.image}
+                                          alt={prod.title}
+                                          loading="lazy"
+                                          onError={(e) => {
+                                            e.currentTarget.parentElement?.classList.add("hidden");
+                                          }}
+                                          className="max-h-full max-w-full object-contain"
+                                        />
+                                      </div>
+                                    )}
+                                    <div className="min-w-0 flex-1">
+                                      <span className="inline-block rounded-full bg-amber-400/20 px-2.5 py-0.5 text-[10px] font-extrabold text-amber-950">
+                                        {prod.badge}
+                                      </span>
+                                      <h4 className="mt-1 font-extrabold text-xs sm:text-[13px] text-slate-900 leading-snug">
+                                        {prod.title}
+                                      </h4>
+
+                                      {showLiveEs && (
+                                        <div className="mt-1.5 flex flex-wrap items-baseline gap-1.5">
+                                          <span className="text-sm font-extrabold text-slate-950">
+                                            {prod.priceDisplay}
+                                          </span>
+                                          {showListPrice && (
+                                            <span className="text-[11px] font-semibold text-slate-400 line-through">
+                                              {prod.listPriceDisplay}
+                                            </span>
+                                          )}
+                                          {showDiscount && (
+                                            <span className="rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-extrabold text-white">
+                                              -{prod.savingsPercentage}%
+                                            </span>
+                                          )}
+                                        </div>
+                                      )}
+
+                                      {region === "ES" && prod.isOutOfStock ? (
+                                        <p className="mt-1 text-[10.5px] font-extrabold text-amber-700">
+                                          ⚠️ Temporalmente sin stock
+                                        </p>
+                                      ) : region === "ES" &&
+                                        prod.inStock &&
+                                        prod.priceDisplay ? (
+                                        <p className="mt-0.5 text-[10.5px] font-extrabold text-emerald-700">
+                                          ✓ En stock · Amazon.es
+                                        </p>
+                                      ) : null}
+                                    </div>
+                                  </div>
+
+                                  <p className="mt-1.5 text-[11.5px] text-slate-600 leading-snug line-clamp-2">
                                     {prod.subtitle}
                                   </p>
                                   <a
@@ -552,7 +624,7 @@ export default function RepetidoresChatWidget() {
                                     }
                                     className="mt-2.5 w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-xs py-2 px-3 transition-colors shadow-xs"
                                   >
-                                    <span>🛒 Ver oferta en {storeName}</span>
+                                    <span>🛒 {ctaText}</span>
                                     <span aria-hidden="true">↗</span>
                                   </a>
                                 </div>

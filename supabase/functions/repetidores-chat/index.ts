@@ -42,6 +42,20 @@ export interface ArticleCard {
   excerpt: string;
 }
 
+interface CatalogAmazonProduct {
+  id: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  rating: string;
+  reviewsCount: string;
+  asinES?: string;
+  queryES: string;
+  urlES: string;
+  urlUS: string;
+  ctaLabel: string;
+}
+
 export interface AmazonProductCard {
   id: string;
   badge: string;
@@ -49,19 +63,46 @@ export interface AmazonProductCard {
   subtitle: string;
   rating: string;
   reviewsCount: string;
+  image: string | null;
+  priceDisplay: string | null;
+  listPriceDisplay: string | null;
+  savingsPercentage: number | null;
+  inStock: boolean | null;
+  isOutOfStock: boolean | null;
   urlES: string;
   urlUS: string;
+  ctaLabel: string;
+  live?: boolean;
+  fetchedAt?: string | null;
 }
 
-const AMAZON_PRODUCTS: Record<string, AmazonProductCard> = {
+interface LiveAmazonItem {
+  asin?: string;
+  detail_page_url?: string | null;
+  image_large_url?: string | null;
+  image_medium_url?: string | null;
+  price_display?: string | null;
+  list_price_display?: string | null;
+  savings_percentage?: number | null;
+  availability_type?: string | null;
+  in_stock?: boolean;
+  is_out_of_stock?: boolean;
+  fetched_at?: string | null;
+}
+
+const AMAZON_PRODUCTS: Record<string, CatalogAmazonProduct> = {
   "tplink-re505x-wifi6": {
     id: "tplink-re505x-wifi6",
     badge: "🏆 #1 Repetidor WiFi 6 Más Vendido",
     title: "TP-Link RE505X / RE700X — Repetidor WiFi 6 AX1500/AX3000 Doble Banda + Gigabit",
     subtitle:
       "Doble banda 2.4 y 5 GHz, puerto Ethernet Gigabit, Modo Punto de Acceso (AP) y configuración en 2 min con App Tether.",
+    rating: "4.6",
+    reviewsCount: "+28.400",
+    queryES: "TP-Link RE505X RE700X repetidor WiFi 6 amplificador senal Gigabit",
     urlES: `https://www.amazon.es/s?k=${encodeURIComponent("TP-Link RE505X RE700X repetidor WiFi 6 amplificador senal Gigabit")}&tag=${AMAZON_TAG_ES}`,
     urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("TP-Link AX1500 AX3000 WiFi 6 Range Extender RE505X Gigabit Ethernet")}&tag=${AMAZON_TAG_US}`,
+    ctaLabel: "Ver oferta en Amazon.es",
   },
   "tplink-deco-mesh-x50": {
     id: "tplink-deco-mesh-x50",
@@ -69,8 +110,12 @@ const AMAZON_PRODUCTS: Record<string, AmazonProductCard> = {
     title: "TP-Link Deco X50 / Deco M4 (Pack 2 o 3 Nodos) — Sistema WiFi Mesh Todo el Hogar",
     subtitle:
       "Crea una sola red WiFi en viviendas de 150 a 550 m² y varias plantas con roaming inteligente sin cortes.",
+    rating: "4.7",
+    reviewsCount: "+41.500",
+    queryES: "TP-Link Deco X50 Deco M4 sistema WiFi Mesh casa completa pack",
     urlES: `https://www.amazon.es/s?k=${encodeURIComponent("TP-Link Deco X50 Deco M4 sistema WiFi Mesh casa completa pack")}&tag=${AMAZON_TAG_ES}`,
     urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("TP-Link Deco AX3000 X50 M4 Whole Home Mesh WiFi System")}&tag=${AMAZON_TAG_US}`,
+    ctaLabel: "Ver Pack Mesh en Amazon.es",
   },
   "tplink-plc-wpa7617": {
     id: "tplink-plc-wpa7617",
@@ -78,17 +123,25 @@ const AMAZON_PRODUCTS: Record<string, AmazonProductCard> = {
     title: "Kit PLC Powerline WiFi TP-Link TL-WPA7617 AV1000 Gigabit con Enchufe Integrado",
     subtitle:
       "Transmite internet por los cables eléctricos de tu casa ignorando muros de hormigón, forjados y sótanos.",
+    rating: "4.5",
+    reviewsCount: "+33.900",
+    queryES: "TP-Link TL-WPA7617 Kit PLC Powerline WiFi AV1000 Gigabit enchufe",
     urlES: `https://www.amazon.es/s?k=${encodeURIComponent("TP-Link TL-WPA7617 Kit PLC Powerline WiFi AV1000 Gigabit enchufe")}&tag=${AMAZON_TAG_ES}`,
     urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("TP-Link AV1000 Powerline WiFi Extender Starter Kit Gigabit")}&tag=${AMAZON_TAG_US}`,
+    ctaLabel: "Ver Kit PLC en Amazon.es",
   },
   "tplink-re330-ac1200": {
     id: "tplink-re330-ac1200",
-    badge: " Mejor Calidad/Precio Doble Banda",
+    badge: "⭐ Mejor Calidad/Precio Doble Banda",
     title: "TP-Link RE330 / RE305 AC1200 — Extensor WiFi Doble Banda Compacto",
     subtitle:
       "El superventas económico para pisos y apartamentos: extiende 2.4 y 5 GHz con puerto Ethernet e indicador de señal.",
+    rating: "4.5",
+    reviewsCount: "+64.200",
+    queryES: "TP-Link RE330 RE305 AC1200 repetidor WiFi doble banda amplificador",
     urlES: `https://www.amazon.es/s?k=${encodeURIComponent("TP-Link RE330 RE305 AC1200 repetidor WiFi doble banda amplificador")}&tag=${AMAZON_TAG_ES}`,
     urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("TP-Link AC1200 WiFi Extender RE315 RE305 Dual Band Ethernet")}&tag=${AMAZON_TAG_US}`,
+    ctaLabel: "Ver precio en Amazon.es",
   },
   "tplink-re650-ac2600": {
     id: "tplink-re650-ac2600",
@@ -96,8 +149,12 @@ const AMAZON_PRODUCTS: Record<string, AmazonProductCard> = {
     title: "TP-Link RE650 / RE550 AC2600 — Repetidor de Largo Alcance 4 Antenas + Gigabit",
     subtitle:
       "4 antenas externas de alta ganancia con Beamforming y MU-MIMO 4x4 para hogares con muchos dispositivos y 4K.",
+    rating: "4.6",
+    reviewsCount: "+19.800",
+    queryES: "TP-Link RE650 RE550 AC2600 repetidor WiFi largo alcance 4 antenas",
     urlES: `https://www.amazon.es/s?k=${encodeURIComponent("TP-Link RE650 RE550 AC2600 repetidor WiFi largo alcance 4 antenas")}&tag=${AMAZON_TAG_ES}`,
     urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("TP-Link AC2600 RE650 AC1900 RE550 WiFi Extender 4 Antennas")}&tag=${AMAZON_TAG_US}`,
+    ctaLabel: "Ver oferta en Amazon.es",
   },
   "wavlink-outdoor-ip65": {
     id: "wavlink-outdoor-ip65",
@@ -105,8 +162,12 @@ const AMAZON_PRODUCTS: Record<string, AmazonProductCard> = {
     title: "WAVLINK AC1200 / TP-Link EAP225-Outdoor — Repetidor y Punto de Acceso Exterior IP65",
     subtitle:
       "Resistente a lluvia y sol con antenas de 7 dBi y alimentación PoE para jardines, terrazas, piscinas y zonas rurales.",
+    rating: "4.4",
+    reviewsCount: "+12.700",
+    queryES: "repetidor punto de acceso WiFi exterior impermeable IP65 largo alcance jardin",
     urlES: `https://www.amazon.es/s?k=${encodeURIComponent("repetidor punto de acceso WiFi exterior impermeable IP65 largo alcance jardin")}&tag=${AMAZON_TAG_ES}`,
     urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("WAVLINK AC1200 TP-Link EAP225 Outdoor Weatherproof WiFi Extender PoE")}&tag=${AMAZON_TAG_US}`,
+    ctaLabel: "Ver modelo exterior en Amazon.es",
   },
   "xiaomi-extender-ac1200": {
     id: "xiaomi-extender-ac1200",
@@ -114,8 +175,12 @@ const AMAZON_PRODUCTS: Record<string, AmazonProductCard> = {
     title: "Xiaomi Mi WiFi Range Extender AC1200 — Repetidor Doble Banda con Puerto Ethernet",
     subtitle:
       "Compacto, económico y con banda de 5 GHz, modo Punto de Acceso y función SmartLink desde la App Mi Home.",
+    rating: "4.4",
+    reviewsCount: "+29.500",
+    queryES: "Xiaomi Mi WiFi Range Extender AC1200 repetidor amplificador doble banda",
     urlES: `https://www.amazon.es/s?k=${encodeURIComponent("Xiaomi Mi WiFi Range Extender AC1200 repetidor amplificador doble banda")}&tag=${AMAZON_TAG_ES}`,
     urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("Xiaomi Mi WiFi Range Extender AC1200 Dual Band Ethernet")}&tag=${AMAZON_TAG_US}`,
+    ctaLabel: "Ver precio en Amazon.es",
   },
   "netgear-ex6120-ac1200": {
     id: "netgear-ex6120-ac1200",
@@ -123,8 +188,12 @@ const AMAZON_PRODUCTS: Record<string, AmazonProductCard> = {
     title: "NETGEAR EX6120 / Nighthawk WiFi 6 — Repetidor Doble Banda con FastLane",
     subtitle:
       "Antenas externas orientables y tecnología FastLane que dedica una banda al router y otra a tus equipos sin perder velocidad.",
+    rating: "4.4",
+    reviewsCount: "+51.000",
+    queryES: "NETGEAR EX6120 Nighthawk repetidor extensor rango WiFi doble banda",
     urlES: `https://www.amazon.es/s?k=${encodeURIComponent("NETGEAR EX6120 Nighthawk repetidor extensor rango WiFi doble banda")}&tag=${AMAZON_TAG_ES}`,
     urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("NETGEAR WiFi Range Extender EX6120 AC1200 Nighthawk")}&tag=${AMAZON_TAG_US}`,
+    ctaLabel: "Ver modelos Netgear en Amazon.es",
   },
   "ethernet-cat8-cable": {
     id: "ethernet-cat8-cable",
@@ -132,8 +201,12 @@ const AMAZON_PRODUCTS: Record<string, AmazonProductCard> = {
     title: "Cable Ethernet Cat 8 Blindado S/FTP (40 Gbps) + Switch Gigabit TP-Link 5 Puertos",
     subtitle:
       "Para conectar tu repetidor por cable al router (Modo AP con 0% pérdida de velocidad) o conectar Smart TV, PC y consolas.",
+    rating: "4.8",
+    reviewsCount: "+47.100",
+    queryES: "cable Ethernet Cat 8 blindado alta velocidad RJ45 red fibra",
     urlES: `https://www.amazon.es/s?k=${encodeURIComponent("cable Ethernet Cat 8 blindado alta velocidad RJ45 red fibra")}&tag=${AMAZON_TAG_ES}`,
     urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("Cat 8 Ethernet Cable High Speed Braided RJ45 LAN Network")}&tag=${AMAZON_TAG_US}`,
+    ctaLabel: "Ver medidas en Amazon.es",
   },
   "router-wifi6-wpa3": {
     id: "router-wifi6-wpa3",
@@ -141,10 +214,197 @@ const AMAZON_PRODUCTS: Record<string, AmazonProductCard> = {
     title: "TP-Link Archer AX55 / AX53 — Router WiFi 6 Gigabit AX3000 con Seguridad HomeShield WPA3",
     subtitle:
       "4 antenas de alta ganancia, cifrado WPA3 contra intrusos, filtrado MAC, VPN y compatibilidad nativa OneMesh.",
+    rating: "4.7",
+    reviewsCount: "+26.800",
+    queryES: "TP-Link Archer AX55 AX53 Router WiFi 6 AX3000 Gigabit WPA3",
     urlES: `https://www.amazon.es/s?k=${encodeURIComponent("TP-Link Archer AX55 AX53 Router WiFi 6 AX3000 Gigabit WPA3")}&tag=${AMAZON_TAG_ES}`,
     urlUS: `https://www.amazon.com/s?k=${encodeURIComponent("TP-Link Archer AX55 AX3000 WiFi 6 Router Gigabit WPA3")}&tag=${AMAZON_TAG_US}`,
+    ctaLabel: "Ver Router WiFi 6 en Amazon.es",
   },
 };
+
+function enforceTagEs(rawUrl: string | null | undefined, fallback: string): string {
+  if (!rawUrl) return fallback;
+  try {
+    const parsed = new URL(rawUrl);
+    parsed.searchParams.set("tag", AMAZON_TAG_ES);
+    return parsed.toString();
+  } catch {
+    return fallback;
+  }
+}
+
+function buildFallbackProductCard(
+  prod: CatalogAmazonProduct,
+  region: "ES" | "US"
+): AmazonProductCard {
+  return {
+    id: prod.id,
+    badge: prod.badge,
+    title: prod.title,
+    subtitle: prod.subtitle,
+    rating: prod.rating,
+    reviewsCount: prod.reviewsCount,
+    image: null,
+    priceDisplay: null,
+    listPriceDisplay: null,
+    savingsPercentage: null,
+    inStock: null,
+    isOutOfStock: null,
+    urlES: prod.urlES,
+    urlUS: prod.urlUS,
+    ctaLabel:
+      region === "ES"
+        ? prod.ctaLabel || "Ver oferta en Amazon.es"
+        : "Ver oferta en Amazon.com",
+    live: false,
+    fetchedAt: null,
+  };
+}
+
+function applyLiveItemToProductCard(
+  prod: CatalogAmazonProduct,
+  live: LiveAmazonItem
+): AmazonProductCard {
+  const avail = String(live.availability_type || "").toUpperCase();
+  const isOutOfStock =
+    typeof live.is_out_of_stock === "boolean"
+      ? live.is_out_of_stock
+      : avail === "OUT_OF_STOCK" ||
+        avail === "UNAVAILABLE" ||
+        avail === "PREORDER_UNAVAILABLE";
+  const inStock =
+    typeof live.in_stock === "boolean"
+      ? live.in_stock
+      : !isOutOfStock &&
+        (avail === "IN_STOCK" ||
+          avail === "IN_STOCK_SCARCE" ||
+          Boolean(live.price_display));
+
+  const image = live.image_large_url || live.image_medium_url || null;
+  const priceDisplay = live.price_display || null;
+  const listPriceDisplay = live.list_price_display || null;
+  const savingsPercentage =
+    typeof live.savings_percentage === "number"
+      ? live.savings_percentage
+      : null;
+
+  return {
+    id: prod.id,
+    badge: prod.badge,
+    title: prod.title,
+    subtitle: prod.subtitle,
+    rating: prod.rating,
+    reviewsCount: prod.reviewsCount,
+    image,
+    priceDisplay,
+    listPriceDisplay,
+    savingsPercentage,
+    inStock,
+    isOutOfStock,
+    urlES: enforceTagEs(live.detail_page_url, prod.urlES),
+    urlUS: prod.urlUS,
+    ctaLabel: prod.ctaLabel || "Ver oferta en Amazon.es",
+    live: Boolean(priceDisplay || image),
+    fetchedAt: live.fetched_at || null,
+  };
+}
+
+async function enrichAmazonProductES(
+  prod: CatalogAmazonProduct
+): Promise<AmazonProductCard> {
+  const fallback = buildFallbackProductCard(prod, "ES");
+  const nowIso = new Date().toISOString();
+
+  try {
+    // 1. Check amazon_products_cache when ASIN is known
+    if (prod.asinES) {
+      const { data: prodRow } = await supabase
+        .from("amazon_products_cache")
+        .select(
+          "asin,detail_page_url,image_large_url,image_medium_url,price_display,list_price_display,savings_percentage,availability_type,fetched_at"
+        )
+        .eq("country", "ES")
+        .eq("partner_tag", AMAZON_TAG_ES)
+        .eq("asin", prod.asinES)
+        .gt("expires_at", nowIso)
+        .maybeSingle();
+
+      if (prodRow) {
+        return applyLiveItemToProductCard(prod, prodRow as LiveAmazonItem);
+      }
+    }
+
+    // 2. Check amazon_search_cache for this product's ES query
+    const cleanKeywords = prod.queryES.trim().slice(0, 140);
+    const queryKey = `all:${cleanKeywords.toLowerCase()}`;
+    const { data: searchRow } = await supabase
+      .from("amazon_search_cache")
+      .select("items")
+      .eq("country", "ES")
+      .eq("partner_tag", AMAZON_TAG_ES)
+      .eq("query_key", queryKey)
+      .gt("expires_at", nowIso)
+      .maybeSingle();
+
+    if (searchRow && Array.isArray(searchRow.items) && searchRow.items[0]) {
+      return applyLiveItemToProductCard(
+        prod,
+        searchRow.items[0] as LiveAmazonItem
+      );
+    }
+
+    // 3. Live call to amazon-products Edge Function with strict 2200ms timeout
+    if (!SUPABASE_URL) return fallback;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 2200);
+    try {
+      const res = await fetch(`${SUPABASE_URL}/functions/v1/amazon-products`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(SUPABASE_SERVICE_ROLE_KEY
+            ? { Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}` }
+            : {}),
+        },
+        body: JSON.stringify({
+          action: "search",
+          country: "ES",
+          partner_tag: AMAZON_TAG_ES,
+          keywords: cleanKeywords,
+          limit: 1,
+        }),
+        signal: controller.signal,
+      });
+      if (!res.ok) return fallback;
+      const data = await res.json().catch(() => null);
+      const first =
+        data && Array.isArray(data.results) && data.results.length > 0
+          ? (data.results[0] as LiveAmazonItem)
+          : null;
+      if (first) {
+        return applyLiveItemToProductCard(prod, first);
+      }
+    } finally {
+      clearTimeout(timer);
+    }
+  } catch {
+    // Silent fallback to curated catalog on cache/network/timeout error
+  }
+
+  return fallback;
+}
+
+async function enrichRecommendedProducts(
+  products: CatalogAmazonProduct[],
+  region: "ES" | "US"
+): Promise<AmazonProductCard[]> {
+  if (products.length === 0) return [];
+  if (region !== "ES") {
+    return products.map((p) => buildFallbackProductCard(p, "US"));
+  }
+  return await Promise.all(products.map((p) => enrichAmazonProductES(p)));
+}
 
 function calculateCostUsd(
   model: string,
@@ -591,7 +851,7 @@ Deno.serve(async (req: Request) => {
     const visitorId = String(
       body.visitor_id || "rep-" + crypto.randomUUID().slice(0, 8)
     ).slice(0, 80);
-    const region = body.region === "US" ? "US" : "ES";
+    const region: "ES" | "US" = body.region === "US" ? "US" : "ES";
     const storeName = region === "ES" ? "Amazon.es" : "Amazon.com";
     const pageUrl = String(body.page_url || SITE + "/").slice(0, 500);
     const userAgent = String(
@@ -807,9 +1067,13 @@ Responde ÚNICAMENTE con un objeto JSON válido con estas 4 llaves exactas:
     const productIds: string[] = Array.isArray(parsed.recommended_product_ids)
       ? parsed.recommended_product_ids.slice(0, 2)
       : ["tplink-re505x-wifi6"];
-    const recommendedProducts: AmazonProductCard[] = productIds
+    const baseProducts: CatalogAmazonProduct[] = productIds
       .map((id) => AMAZON_PRODUCTS[id])
-      .filter((p): p is AmazonProductCard => Boolean(p));
+      .filter((p): p is CatalogAmazonProduct => Boolean(p));
+
+    // Enrich recommended products with live Amazon.es Creators API data (cache + edge function, 2200ms timeout)
+    const recommendedProducts: AmazonProductCard[] =
+      await enrichRecommendedProducts(baseProducts, region);
 
     const suggestedOptions: string[] = Array.isArray(parsed.suggested_options)
       ? parsed.suggested_options
@@ -837,6 +1101,7 @@ Responde ÚNICAMENTE con un objeto JSON válido con estas 4 llaves exactas:
         role: "assistant",
         content: replyText,
         recommended_articles: recommendedArticles,
+        recommended_products: recommendedProducts,
         suggested_options: suggestedOptions,
         model: activeModel,
         prompt_tokens: promptTokens,
